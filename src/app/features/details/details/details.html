@@ -1,0 +1,100 @@
+
+<div class="min-h-screen bg-slate-50 py-6 px-4">
+
+  <div class="max-w-2xl mx-auto">
+
+    <!-- Back Button -->
+    <button
+      routerLink="/timeline"
+      class="flex items-center gap-2 text-gray-600
+             hover:text-blue-600 mb-5">
+      <i class="fa-solid fa-arrow-left"></i>
+      Back
+    </button>
+
+    <!-- Post Card -->
+    <div class="bg-white rounded-xl border border-gray-200
+                shadow-sm p-4">
+
+      <!-- User Info -->
+      <div class="flex items-center justify-between mb-4">
+
+        <div class="flex items-center gap-3">
+          <img
+            [src]="singlepost().user.photo"
+            class="w-11 h-11 rounded-full object-cover"
+            alt]="User">
+
+          <div>
+            <h3 class="font-semibold text-gray-800">
+              {{singlepost().user.name}}
+            </h3>
+            <div class="flex items-center gap-2 text-xs text-gray-500">
+              <span>{{singlepost().user.username}}</span>
+              <span>·</span>
+              <span>{{singlepost().createdAt}}</span>
+              <span>·</span>
+              <span>{{singlepost().privacy}}</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="text-gray-500 hover:bg-gray-100
+                       rounded-full p-2">
+          <i class="fa-solid fa-ellipsis"></i>
+        </button>
+
+      </div>
+
+      <!-- Post Content -->
+      <p class="text-gray-800 mb-4">
+        {{singlepost().body}}
+      </p>
+
+    
+      <!-- Statistics -->
+      <div class="flex justify-between items-center
+                  text-sm text-gray-500 mb-3">
+
+        <span>👍 {{singlepost().likesCount}}</span>
+
+        <div class="flex gap-3">
+          <span> {{singlepost().sharesCount}} shares</span>
+          <span>{{singlepost().commentsCount}} comments</span>
+          <a href="#" class="text-blue-600">View details</a>
+        </div>
+
+      </div>
+
+      <hr class="border-gray-200">
+
+      <!-- Actions -->
+      <div class="grid grid-cols-3 py-2">
+
+        <button class="flex items-center justify-center
+                       gap-2 py-2 hover:bg-gray-50 rounded-lg">
+          <i class="fa-regular fa-thumbs-up"></i>
+          <span>Like</span>
+        </button>
+
+        <button class="flex items-center justify-center
+                       gap-2 py-2 hover:bg-gray-50 rounded-lg">
+          <i class="fa-regular fa-comment"></i>
+          <span>Comment</span>
+        </button>
+
+        <button class="flex items-center justify-center
+                       gap-2 py-2 hover:bg-gray-50 rounded-lg">
+          <i class="fa-solid fa-share"></i>
+          <span>Share</span>
+        </button>
+
+      </div>
+
+      <hr class="border-gray-200">
+
+      <!-- Comments -->
+     <app-comment [postId]="singlepost()._id" ></app-comment>
+    </div>
+  </div>
+</div>

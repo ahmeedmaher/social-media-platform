@@ -1,0 +1,64 @@
+<section class="min-h-screen bg-slate-50 py-8 px-4">
+  <div class="max-w-3xl mx-auto">
+    <div class="flex items-center justify-between mb-5">
+      <h1 class="text-2xl font-bold text-slate-900">Notifications</h1>
+      <div class="flex rounded-lg border border-slate-200 bg-white p-1">
+        <button
+          (click)="setUnreadOnly(false)"
+          [class]="!unreadOnly() ? 'bg-blue-600 text-white' : 'text-slate-600'"
+          class="px-3 py-1.5 text-sm font-semibold rounded-md"
+        >All</button>
+        <button
+          (click)="setUnreadOnly(true)"
+          [class]="unreadOnly() ? 'bg-blue-600 text-white' : 'text-slate-600'"
+          class="px-3 py-1.5 text-sm font-semibold rounded-md"
+        >Unread</button>
+      </div>
+    </div>
+
+    @if (isLoading()) {
+      <div class="bg-white rounded-xl border border-gray-200 p-10 text-center text-slate-500">Loading notifications...</div>
+    } @else if (errorMessage()) {
+      <div class="bg-red-50 text-red-600 rounded-xl border border-red-200 p-6 text-center">{{ errorMessage() }}</div>
+    } @else if (notifications().length === 0) {
+      <div class="bg-white rounded-xl border border-gray-200 p-10 text-center text-slate-500">No notifications found.</div>
+    } @else {
+      <div class="grid gap-3">
+        @for (notification of notifications(); track notification._id || notification.id) {
+          <article class="bg-white rounded-xl border border-gray-200 p-4 flex items-start gap-3">
+            <img
+              [src]="notification.sender?.photo || notification.user?.photo || '/assets/default-profile.jpeg'"
+              class="w-11 h-11 rounded-full object-cover bg-slate-100"
+              alt="Notification user"
+            />
+            <div class="flex-1 min-w-0">
+              <p class="text-slate-800">
+                {{ notification.message || notification.text || notification.type || 'New notification' }}
+              </p>
+              @if (notification.createdAt) {
+                <p class="text-xs text-slate-500 mt-1">{{ notification.createdAt }}</p>
+              }
+            </div>
+            @if (!(notification.isRead || notification.read) || notification.unread) {
+              <span class="w-2 h-2 rounded-full bg-blue-600 mt-2" title="Unread"></span>
+            }
+          </article>
+        }
+      </div>
+
+      <div class="flex items-center justify-between mt-5">
+        <button
+          (click)="previousPage()"
+          [disabled]="page() === 1"
+          class="px-4 py-2 border border-slate-200 rounded-lg bg-white disabled:opacity-50"
+        >Previous</button>
+        <span class="text-sm text-slate-500">Page {{ page() }}</span>
+        <button
+          (click)="nextPage()"
+          [disabled]="page() * limit() >= total()"
+          class="px-4 py-2 border border-slate-200 rounded-lg bg-white disabled:opacity-50"
+        >Next</button>
+      </div>
+    }
+  </div>
+</section>

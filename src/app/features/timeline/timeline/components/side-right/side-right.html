@@ -1,0 +1,48 @@
+<aside class="bg-white sticky top-0 rounded-3xl shadow-sm border border-slate-100 p-4 font-sans">
+  <div class="flex items-center justify-between mb-4 px-1">
+    <div class="flex items-center gap-2">
+      <i class="fa-solid fa-user-group text-blue-600 text-[1.1rem]"></i>
+      <h2 class="font-bold text-slate-900 text-[17px]">Suggested Friends</h2>
+    </div>
+    <span class="bg-slate-100 text-slate-600 text-xs font-bold px-2.5 py-1 rounded-full">
+      {{ suggestions().length }}
+    </span>
+  </div>
+
+  @if (isLoading()) {
+    <p class="text-sm text-slate-500 text-center py-6">Loading suggestions...</p>
+  } @else if (errorMessage()) {
+    <p class="text-sm text-red-600 text-center py-6">{{ errorMessage() }}</p>
+  } @else if (suggestions().length === 0) {
+    <p class="text-sm text-slate-500 text-center py-6">No suggestions available.</p>
+  } @else {
+    <div class="grid gap-3 overflow-y-auto max-h-88 pb-1">
+      @for (suggestion of suggestions(); track suggestion._id) {
+        <div class="p-3 border border-slate-200 rounded-2xl bg-white hover:border-slate-300 transition-colors">
+          <div class="flex items-start gap-3">
+            <img
+              [src]="suggestion.photo || '/assets/default-profile.jpeg'"
+              [alt]="suggestion.name"
+              class="w-11 h-11 rounded-full object-cover shrink-0 bg-slate-100 border border-slate-50"
+            />
+
+            <div class="flex-1 min-w-0 flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2 mt-0.5">
+                <a [routerLink]="['/profile', suggestion._id]" class="flex flex-col min-w-0">
+                  <span class="text-[14px] font-bold text-slate-900 truncate leading-tight">{{ suggestion.name }}</span>
+                  <span class="text-[13px] text-slate-500 truncate leading-tight mt-0.5">@{{ suggestion.username }}</span>
+                </a>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-semibold text-slate-500 bg-slate-100/80 px-2 py-1 rounded-lg">
+                  {{ suggestion.followersCount ?? 0 }} followers
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</aside>
